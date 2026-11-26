@@ -1,4 +1,4 @@
-/* KB WebDesign: white + green, editorial and flat */
+/* Crestec: white + green, editorial and flat */
 :root {
   --paper: #ffffff;
   --mist: #f4f7f5;
@@ -547,3 +547,51 @@ h1.hero-h1 { font-size: clamp(46px, 6.6vw, 98px); letter-spacing: -0.035em; line
   .hv .grow { transform: none; }
   .js .srv-list li::before, .js .proc-step::before { transform: none; }
 }
+
+/* LOGO */
+.nav-logo img { height: 28px; width: auto; display: block; }
+.footer-brand .nav-logo img { height: 32px; }
+.hero-h1 .ln:nth-child(4) > span { animation-delay: 0.46s; }
+/* TEAM */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.member { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.4s; max-width: 460px; background: #fff; }
+.member:hover { border-color: var(--ink); }
+.member-ph { aspect-ratio: 4 / 3; background: var(--mint); display: grid; place-items: center; font-family: var(--serif); font-size: 96px; letter-spacing: -0.04em; color: var(--green); }
+.member-ph img { width: 100%; height: 100%; object-fit: cover; }
+.member-body { padding: 28px 30px 32px; }
+.member-body h3 { font-family: var(--serif); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+.member-body .role { color: var(--green); font-weight: 600; font-size: 16px; margin-bottom: 14px; }
+.member-body p { font-size: 16.5px; color: var(--ink-2); line-height: 1.7; }
+.member-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.member-tags li { font-size: 14px; border: 1px solid var(--line); border-radius: 4px; padding: 4px 11px; color: var(--ink-2); }
+/* SERVICE PAGES */
+.svc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 88px; align-items: start; }
+.svc-main > section + section { margin-top: 72px; }
+.svc-main h2 { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: 22px; }
+.svc-main > section > p { font-size: 18px; color: var(--ink-2); max-width: 60ch; margin-bottom: 18px; }
+.svc-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.svc-who div { border-top: 1px solid var(--ink); padding-top: 18px; }
+.svc-who h3 { font-size: 19px; margin-bottom: 6px; }
+.svc-who p { font-size: 16px; color: var(--ink-2); }
+.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 8px 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .n { font-family: var(--serif); font-size: 34px; color: var(--green); line-height: 1; grid-row: span 2; }
+.steps h3 { font-size: 19px; }
+.steps p { font-size: 16.5px; color: var(--ink-2); }
+.svc-aside { position: sticky; top: calc(var(--nav-h) + 32px); border: 1px solid var(--ink); border-radius: var(--r-lg); padding: 32px 28px; }
+.svc-aside .sa-label { font-size: 14px; color: var(--ink-3); }
+.svc-aside .sa-price { font-family: var(--serif); font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin: 4px 0; }
+.svc-aside .sa-price.sm { font-size: 30px; }
+.svc-aside .sa-note { font-size: 14.5px; color: var(--ink-3); margin-bottom: 22px; }
+.svc-aside .btn { width: 100%; margin-bottom: 10px; }
+.svc-aside .sa-tel { display: block; text-align: center; font-weight: 600; text-decoration: none; margin-top: 6px; }
+.svc-aside h2 { font-family: var(--sans); font-size: 15px; font-weight: 650; letter-spacing: 0; margin: 28px 0 6px; padding-top: 22px; border-top: 1px solid var(--line); }
+.link-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); font-weight: 600; text-decoration: none; transition: color 0.25s, padding 0.4s var(--ease); }
+.link-list a:last-child { border-bottom: 1px solid var(--line); }
+.link-list a:hover { color: var(--green); padding-left: 8px; }
+.link-list svg { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; }
+.svc-aside .link-list a { font-size: 15.5px; padding: 11px 0; }
+.region-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.region-list li { border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 1100px) { .svc-layout { grid-template-columns: 1fr; gap: 56px; } .svc-aside { position: static; } .svc-who { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 640px) { .steps li { grid-template-columns: 44px 1fr; } .member-ph { font-size: 72px; } }

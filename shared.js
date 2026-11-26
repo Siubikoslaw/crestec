@@ -110,7 +110,7 @@
 
   /* CONSENT-GATED ANALYTICS (Google Tag Manager loads only after acceptance) */
   var GTM_ID = 'GTM-PT43JN3P';
-  var KEY = 'kb-cookie-consent';
+  var KEY = 'crestec-cookie-consent';
   function loadGTM() {
     if (window.__gtmLoaded) return;
     window.__gtmLoaded = true;
