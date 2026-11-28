@@ -148,3 +148,49 @@
     });
   }
 })();
+
+/* ===== polish: split headings, wipes, button roll, nav hide, parallax ===== */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }) : null;
+  function watch(el) { if (io) io.observe(el); else el.classList.add('in'); }
+
+  document.querySelectorAll('main h2').forEach(function (h) {
+    if (h.children.length || h.closest('.svc-aside')) return;
+    var words = h.textContent.replace(/[ \t\r\n]+/g, ' ').trim().split(' ');
+    h.innerHTML = words.map(function (w, i) { return '<span class="w"><span style="--i:' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>'; }).join(' ');
+    h.classList.add('wsplit'); watch(h);
+  });
+  document.querySelectorAll('.work-thumb, .srv-visual, .member-ph, .social-card').forEach(function (el) { el.classList.add('wipe'); watch(el); });
+  var fm = document.querySelector('.footer-mark'); if (fm) watch(fm);
+
+  document.querySelectorAll('.btn, .nav-cta').forEach(function (b) {
+    Array.prototype.slice.call(b.childNodes).forEach(function (n) {
+      if (n.nodeType === 3 && n.textContent.trim()) {
+        var t = n.textContent.trim(), s = document.createElement('span');
+        s.className = 'roll'; s.setAttribute('data-t', t); s.setAttribute('aria-hidden', 'false');
+        s.innerHTML = '<span></span>'; s.firstChild.textContent = t;
+        b.replaceChild(s, n);
+      }
+    });
+  });
+
+  document.querySelectorAll('.nav-mobile a').forEach(function (a, i) { a.style.setProperty('--i', i); });
+
+  var nav = document.getElementById('main-nav'), last = window.scrollY, hv = document.querySelector('.hero-visual svg'), tick = false;
+  window.addEventListener('scroll', function () {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY, menu = document.getElementById('nav-mobile');
+      if (nav && !(menu && menu.classList.contains('open')) && !reduce) {
+        if (y > 320 && y > last + 6) nav.classList.add('hide');
+        else if (y < last - 6 || y < 320) nav.classList.remove('hide');
+      }
+      if (hv && !reduce && y < 900) hv.style.transform = 'translateY(' + Math.min(y * 0.07, 50).toFixed(1) + 'px)';
+      last = y; tick = false;
+    });
+  }, { passive: true });
+})();
