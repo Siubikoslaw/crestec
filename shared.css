@@ -233,3 +233,41 @@ p,li{text-wrap:pretty}
 }
 @media(prefers-reduced-motion:reduce){.hero-mark i{transform:none;animation:none}}
 .hero>.container{width:100%}
+
+/* ===== restored: sans display sizes, service index, em reset ===== */
+h1 em,h2 em,.manifesto-text em,.closing h2 em{font-style:normal;color:inherit;font-weight:inherit}
+.page-hero h1{font-size:clamp(36px,5.4vw,88px);line-height:1.04;letter-spacing:-.035em}
+.closing h2{font-size:clamp(36px,5.6vw,92px);line-height:1.04;letter-spacing:-.035em}
+.duo-head h2{font-size:clamp(38px,5vw,80px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(28px,3.9vw,56px);line-height:1.1}
+.manifesto-text{font-size:clamp(25px,3.5vw,56px);line-height:1.2;letter-spacing:-.03em;font-weight:500}
+.ix strong{font-size:clamp(24px,2.4vw,36px);line-height:1.1}.ix-soc strong{font-size:clamp(28px,3.4vw,52px)}
+.offer h3{font-size:clamp(24px,2.6vw,38px);line-height:1.12}.case-body h3{font-size:clamp(30px,3.4vw,48px)}
+.proc-num{font-size:56px;font-weight:600;letter-spacing:-.04em}.pp-amt{font-size:64px;font-weight:500}.pp-amt.sm{font-size:48px}
+.faq-q{font-size:clamp(18px,1.8vw,24px);font-weight:600;line-height:1.3}
+.sl-title{font-size:clamp(22px,2.6vw,38px);line-height:1.12}.case-img .ph b{font-size:clamp(32px,4.4vw,64px)}
+.svc-aside .sa-price{font-size:42px}.cm-val{font-size:24px}.form-title{font-size:36px}.strip-item h3{font-size:26px}.member-body h3{font-size:32px}.case-note p{font-size:clamp(24px,2.6vw,34px)}
+.guide-list a span.t{font-size:clamp(21px,2.2vw,30px)}.price-card h3{font-size:34px}
+.svc-index{background:var(--paper)}
+.index-light{border-top:none;border-bottom:1px solid var(--rule);animation:none}
+.index-light .ix{color:var(--ink)}.index-light .ix+.ix{border-left-color:var(--rule)}
+.index-light .ix .n{color:var(--green)}.index-light .ix .d{color:var(--ink2)}.index-light .ix:hover{background:var(--mint)}
+/* ===== mobile polish ===== */
+@media(max-width:900px){
+ .hero-mark{display:none}
+ .hero-h{font-size:clamp(34px,9.4vw,52px);line-height:1.06}
+ .hero-lead{margin-top:24px}.hero-meta{margin-bottom:24px}
+ .index-light .ix,.index-light .ix+.ix{padding:26px 0}.index-light .ix+.ix{border-top:1px solid var(--rule)}
+ .section{padding:72px 0}.sec-head{margin-bottom:40px}
+ .duo-head h2{font-size:clamp(38px,11vw,56px)}
+ .manifesto{padding:80px 0}.manifesto-grid{gap:18px}
+ .page-hero{padding:calc(var(--nav-h) + 40px) 0 56px}.page-hero h1{margin-bottom:22px}.page-hero p{font-size:18px}
+ .crumbs{margin-bottom:28px}
+ .closing{padding:84px 0 72px}.closing-grid{gap:32px}
+ .svc-main>section+section{margin-top:56px}.article h2{margin:48px 0 16px}
+ .proc-num{font-size:48px;margin-bottom:14px}.proc-step{padding-top:20px}
+ .faq-q{padding:22px 0}.link-list a{padding:18px 0}.guide-list a{padding:22px 0}
+ .contact-form{padding:28px 20px}.cm-val{font-size:20px}
+ .case-note p{max-width:none}
+ .footer-mark{margin-top:40px}
+}
